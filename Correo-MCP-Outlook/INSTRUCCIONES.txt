@@ -1,0 +1,128 @@
+================================================
+  MCP Outlook Email para Claude Desktop
+  Leer, enviar y organizar correos desde Claude
+================================================
+
+REQUISITOS PREVIOS
+------------------
+1. Windows 10 u 11
+2. Microsoft Outlook instalado y configurado (con tu cuenta institucional)
+3. Python 3.8 o superior  ->  https://www.python.org/downloads/
+   IMPORTANTE: Al instalar Python, marca la casilla "Add Python to PATH"
+4. Claude Desktop instalado  ->  https://claude.ai/download
+
+
+PASO 1 - INSTALAR DEPENDENCIAS
+--------------------------------
+Doble clic en el archivo:  instalar.bat
+
+Esto instala automaticamente las librerias necesarias (mcp y pywin32).
+Si tu institucion tiene proxy, el instalador lo configura solo.
+
+
+PASO 2 - UBICAR LA CARPETA
+---------------------------
+Copia la carpeta completa "CorreoMCP" a una ubicacion permanente en tu PC.
+
+Ejemplo:
+   C:\MCP\CorreoMCP\
+
+IMPORTANTE: No muevas la carpeta despues de configurarla.
+
+
+PASO 3 - CONFIGURAR CLAUDE DESKTOP
+------------------------------------
+1. Abre el Explorador de Windows
+2. En la barra de direcciones escribe:
+      %APPDATA%\Claude
+   y presiona Enter
+
+3. Abre el archivo:  claude_desktop_config.json
+   (si no existe, crealo con ese nombre exacto)
+
+4. El archivo debe quedar asi (ajusta la ruta segun donde copiaste la carpeta):
+
+   {
+     "mcpServers": {
+       "outlook-email": {
+         "command": "py",
+         "args": [
+           "C:\\MCP\\CorreoMCP\\server.py"
+         ]
+       }
+     }
+   }
+
+   Si ya tienes otros MCPs configurados, agrega solo la parte "outlook-email"
+   dentro de "mcpServers" separada por coma.
+
+   NOTA: En Windows las rutas usan doble barra invertida: C:\\carpeta\\archivo.py
+
+
+PASO 4 - ABRIR OUTLOOK
+-----------------------
+Antes de usar el MCP, asegurate de que Outlook este abierto y hayas
+iniciado sesion con tu cuenta institucional.
+
+
+PASO 5 - REINICIAR CLAUDE DESKTOP
+-----------------------------------
+Cierra Claude Desktop completamente (incluido el icono en la bandeja del
+sistema, esquina inferior derecha) y vuelve a abrirlo.
+
+
+PASO 6 - VERIFICAR
+-------------------
+En Claude Desktop escribe:
+   "verifica la conexion con outlook"
+
+Si responde con tu nombre y version de Outlook, ¡esta listo!
+
+
+HERRAMIENTAS DISPONIBLES
+--------------------------
+Una vez configurado, puedes pedirle a Claude cosas como:
+
+  "Muéstrame mis últimos 10 correos"
+  "¿Tengo correos sin leer?"
+  "Busca correos sobre [tema]"
+  "Lee el correo con asunto [asunto]"
+  "Envía un correo a fulano@institucion.gob.pe con asunto X y cuerpo Y"
+  "Responde al correo [asunto] diciendo [texto]"
+  "Reenvía el correo [asunto] a fulano@institucion.gob.pe"
+  "Mueve el correo [asunto] a la carpeta [nombre]"
+  "Lista mis carpetas de correo"
+
+
+SOLUCIÓN DE PROBLEMAS
+----------------------
+Problema: "servidor RPC no disponible"
+Solucion: Asegurate de que Outlook este abierto ANTES de usar el MCP.
+          Cierra y vuelve a abrir Claude Desktop.
+
+Problema: "Carpeta no encontrada"
+Solucion: Escribe "lista mis carpetas" para ver los nombres exactos.
+
+Problema: No aparece el MCP en Claude Desktop
+Solucion: Verifica que la ruta en claude_desktop_config.json sea correcta
+          y que uses doble barra invertida \\.
+
+Problema: Error al instalar dependencias
+Solucion: Ejecuta instalar.bat como Administrador (clic derecho -> Ejecutar
+          como administrador).
+
+
+ARCHIVOS DEL PAQUETE
+---------------------
+  server.py          -> Servidor MCP principal (no modificar)
+  outlook_client.py  -> Conector con Outlook (no modificar)
+  instalar.bat       -> Instalador automatico de dependencias
+  INSTRUCCIONES.txt  -> Este archivo
+  requirements.txt   -> Lista de dependencias (referencia)
+
+
+================================================
+  Desarrollado por: Robinson Cerron Mercado
+  Institucion: INEI - OTIN
+  Version: 1.0  |  Febrero 2026
+================================================

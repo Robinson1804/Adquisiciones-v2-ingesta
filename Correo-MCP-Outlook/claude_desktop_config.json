@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "outlook-email": {
+      "command": "py",
+      "args": [
+        "D:\\DATA ROBINSON\\OTIN-2026\\Proyectos MCP\\CorreoMCP\\server.py"
+      ]
+    }
+  }
+}
