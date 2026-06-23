@@ -1,0 +1,10 @@
+exchangelib
+python-dotenv
+mcp
+pypdf
+python-docx
+openpyxl
+pandas
+beautifulsoup4
+lxml
+requests
